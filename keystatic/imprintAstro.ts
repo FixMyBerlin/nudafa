@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content'
+import { loader } from './utils/loader'
 
 export const astroImprintPageDefinition = defineCollection({
-  type: 'content',
+  loader: loader('src/content/imprintpage/', 'mdx'),
   schema: () =>
     z.object({
       title: z.string(),

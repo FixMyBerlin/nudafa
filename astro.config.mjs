@@ -2,7 +2,6 @@ import mdx from '@astrojs/mdx'
 import netlify from '@astrojs/netlify'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import tailwind from '@astrojs/tailwind'
 import keystatic from '@keystatic/astro'
 import { defineConfig, envField } from 'astro/config'
 
@@ -29,7 +28,6 @@ export default defineConfig({
   site: process.env.URL ?? 'https://www.nudafa.de',
   integrations: [
     ASTRO_OUTPUT_MODE === 'static' ? undefined : keystatic(),
-    tailwind(),
     react(),
     mdx(),
     sitemap({

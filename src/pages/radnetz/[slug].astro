@@ -19,7 +19,7 @@ const pages: RadnetzPage[] = []
 for (const page of sortedPages) {
   const { Content } = await render(page)
   pages.push({
-    slug: page.slug,
+    slug: page.id,
     menu: page.data.menu,
     order: page.data.order,
     title: page.data.title,
@@ -35,7 +35,7 @@ export async function getStaticPaths() {
   // Props like the page title will only update on the initial page load or a page reload.
   const rawPages = await getCollection('bicyclenetworkpages')
   return rawPages.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }))
 }
@@ -49,7 +49,7 @@ const { title } = entry.data
   <div
     class={clsx('relative h-full w-full md:flex md:flex-row', navHeightClassAsNegativeMarginBottom)}
   >
-    <RadnetzNavMobileAndDesktop client:load articleSlug={entry.slug} pages={pages} />
+    <RadnetzNavMobileAndDesktop client:load articleSlug={entry.id} pages={pages} />
     <RadnetzMapConsent client:load />
 
     {

@@ -6,8 +6,7 @@ export const MAPTILER_STYLE =
 
 // https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/#setmaxbounds
 export const MAX_BOUNDS = [
-  [13.247683121825787, 52.05970889348518],
-  [14.057293817329509, 52.517318654366335],
+  13.247683121825787, 52.05970889348518, 14.057293817329509, 52.517318654366335,
 ] satisfies LngLatBoundsLike
 
 // https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/#setminzoom

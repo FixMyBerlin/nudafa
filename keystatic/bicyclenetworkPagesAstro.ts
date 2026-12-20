@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content'
+import { loader } from './utils/loader'
 
 export const astroBicyclenetworkpagesDefinition = defineCollection({
-  type: 'content',
+  loader: loader('src/content/bicyclenetworkpages/', 'mdx'),
   schema: () =>
     z.object({
       menu: z.string(),

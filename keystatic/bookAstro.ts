@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content'
+import { loader } from './utils/loader'
 
 export const astroBookPageDefinition = defineCollection({
-  type: 'content',
+  loader: loader('src/content/bookpage/', 'mdx'),
   schema: () =>
     z.object({
       title: z.string(),

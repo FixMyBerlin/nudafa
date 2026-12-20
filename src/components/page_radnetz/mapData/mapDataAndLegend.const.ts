@@ -44,7 +44,7 @@ export type MapDataAndLegend = {
         })[]
       }
     }
-    legends: JSX.Element | null
+    legends: React.JSX.Element | null
     colorClass: string
   }
 }

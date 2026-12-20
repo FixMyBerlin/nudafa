@@ -1,8 +1,12 @@
 import { useStore } from '@nanostores/react'
 import { clsx } from 'clsx'
-import type { MapStyleImageMissingEvent, SourceSpecification } from 'maplibre-gl'
+import type {
+  LayerSpecification,
+  MapStyleImageMissingEvent,
+  SourceSpecification,
+} from 'maplibre-gl'
 import { useEffect, useState } from 'react'
-import { useMap, type AnyLayer } from 'react-map-gl/maplibre'
+import { useMap } from 'react-map-gl/maplibre'
 import { beforeIdEntries } from '../sortLayers/beforeIdEntries.const'
 import { $mapLoaded } from '../utils/store'
 import { showDebugMap } from './showDebugMap'
@@ -17,8 +21,8 @@ export const MapDebugHelper = () => {
   if (!showMapDebugHelper || !mainMap) return null
 
   // mainMap is not available on first render, so we need to catch the erros
-  let allLayers: AnyLayer[] = []
-  let cleanLayers: AnyLayer[] = []
+  let allLayers: LayerSpecification[] = []
+  let cleanLayers: LayerSpecification[] = []
   let orderedLayerKeys: string[] = []
   let cleanSources: [string, SourceSpecification][] = []
   try {

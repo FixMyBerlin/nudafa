@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content'
+import { loader } from './utils/loader'
 
 export const astroPressPageDefinition = defineCollection({
-  type: 'content',
+  loader: loader('src/content/presspage/', 'mdx'),
   schema: () =>
     z.object({
       title: z.string(),
